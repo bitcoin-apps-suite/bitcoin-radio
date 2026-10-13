@@ -214,8 +214,9 @@ export function useRadioPlayer(): RadioPlayer {
 
   // ── Load + crossfade ────────────────────────────────────────────────────────────
   const loadInto = useCallback((deck: Deck, t: Track) => {
-    if (deck.trackId === t.id && deck.el.src) return;
     deck.trackId = t.id;
+    // Already preloaded onto this deck (the "next up" effect): keep the buffer.
+    if (deck.el.src === new URL(t.url, window.location.href).href) return;
     deck.el.src = t.url;
     deck.el.load();
   }, []);
@@ -279,7 +280,8 @@ export function useRadioPlayer(): RadioPlayer {
       if (el !== d.el || mode === "live") return;
       setPosition(el.currentTime);
       if (Number.isFinite(el.duration) && el.duration > 0) setDuration(el.duration);
-      const remaining = (el.duration || d.trackId ? (trackById(d.trackId!)?.duration ?? 0) : 0) - el.currentTime;
+      const total = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : (trackById(d.trackId ?? "")?.duration ?? 0);
+      const remaining = total - el.currentTime;
       if (!fading.current && wantPlaying.current && remaining <= CROSSFADE_SECONDS && remaining > 0) {
         // Preload is already done (next deck loaded on start); fade now.
         advance();
