@@ -1,129 +1,72 @@
-# Bitcoin Radio 📻
+# bRadio — Bitcoin Radio ($bRadio)
 
-Bitcoin Radio is a modern, web-based radio broadcasting and podcasting platform built on the Bitcoin SV blockchain. Create, edit, and broadcast professional radio shows and podcasts with advanced audio tools and Bitcoin-native features.
+The b0ase label on air. **Stations are brands**: each station streams that brand's own tracks from the
+brand's own site, wears the brand's colour and type, and goes **ON AIR** when a host opens a Space in the
+brand's bChatX room. A bApp in the Bitcoin OS suite; runs on its own at
+[bitcoin-radio.vercel.app](https://bitcoin-radio.vercel.app) and inside bWalletX's bApp frame.
 
-## Features
+| Station | Brand site | Set |
+|---------|-----------|-----|
+| VexVoid | vexvoid.com | downbeat spy set (the Double-O tracks + more of the discography) |
+| NPG | ninjapunkgirls.com | hyper Japanese glitch / arcade |
+| NPG-X (18+) | npg-x.com | Tokyo gutter punk, both albums, a-sides |
+| TokenBlaster Arcade | tokenblaster.lol | the fast set, 180–200 BPM |
+| CherryX (18+) | cherryx.space | city: neon, rust, veins |
+| KWEG | kwegwong.com | quirky |
+| All | — | the whole label on shuffle |
 
-🎧 **Professional Audio Studio**
-- Multi-track audio editing and mixing
-- Real-time waveform visualization
-- Advanced audio effects and filters
-- Live recording capabilities
+## What it does
 
-📡 **Radio Broadcasting**
-- Live streaming support
-- Schedule automated shows
-- Multiple audio format support (MP3, WAV, M4A)
-- SoundCloud-style discovery interface
+- **Player**: two `<audio>` decks behind Web Audio gains, 2.5 s crossfades, per-station shuffle bag (no
+  repeats), keyboard (space / arrows / M / 1–7), Media Session (lock-screen controls + now playing),
+  volume as a gain (works on iOS), station + volume + 18+ unlock remembered in `localStorage`.
+- **Now playing**: title in the brand's face, next up, progress, a level meter fed by an `AnalyserNode`
+  (every track host sends `Access-Control-Allow-Origin: *`; a CSS meter takes over if a source is tainted),
+  a LIVE / ON AIR badge with the listener's own clock, and a programme (each station's show is its playlist;
+  the clock features one brand per hour, tune-in is one tap, nothing switches by itself).
+- **Stage**: each brand's chrome-free `/stage` page is framed when its CSP allows it. `/api/stage/<station>`
+  reads the brand's headers first, because a blocked iframe looks like an empty one. Otherwise the brand's
+  colour field + meter, with a note saying who is allowed to frame it.
+- **Live**: listener side only. `/api/live/<station>` asks the LiveKit server for rooms named
+  `space_<ticker>_<spaceId>` (bChatX's convention) with people in them and mints a hidden, listen-only
+  token (`guest:<hex>`, same grant as bChatX's signed-out guest). The player joins as a subscriber, ducks
+  the playlist, shows ON AIR, and returns to the playlist when the Space empties or ends. The DJ side is bChatX.
+- **Pay**: tip the station / buy the track through any BRC-100 wallet (bWalletX first). Inside the
+  bWalletX frame `WalletClient('auto')` talks to the wallet over XDM postMessage, so there is no login.
+  Addresses come from `NEXT_PUBLIC_BRADIO_TIP_<BRAND>`; empty disables the buttons. No HandCash.
 
-🪙 **Bitcoin Integration**
-- Tokenize radio shows and podcasts as NFTs
-- Bitcoin micropayments for premium content
-- Decentralized content storage
-- Proof of authenticity on blockchain
-
-🎙️ **Open Source Compatibility**
-- Integration with AzuraCast for radio automation
-- Support for Icecast streaming
-- Compatible with major podcasting platforms
-- Built on open standards
-
-## Getting Started
-
-First, install dependencies:
+## Running
 
 ```bash
-npm install
+pnpm install
+cp .env.example .env.local   # all optional
+pnpm dev
 ```
 
-Then run the development server:
+`pnpm lint` and `pnpm exec tsc --noEmit` must pass.
 
-```bash
-npm run dev
-```
+## In bWalletX
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+bRadio follows `bwalletX/docs/BAPP-FRAME.md`: it sends
+`Content-Security-Policy: frame-ancestors 'self' capacitor://localhost https://localhost https://bwalletx.com
+https://www.bwalletx.com https://web.bwalletx.com https://bchatx.com https://www.bchatx.com`, no
+`X-Frame-Options`, `viewport-fit=cover`, bottom padding from `env(safe-area-inset-bottom)`, and drops the
+Bitcoin OS menu bar / taskbar / dock when framed or in the wallet's in-app browser (UA `bWallet/`).
 
-## Project Structure
+## Stages that still refuse us
 
-```
-├── app/                    # Next.js 13+ app directory
-│   ├── page.tsx           # Main radio interface
-│   ├── studio/            # Radio studio pages
-│   └── create/            # Recording and upload pages
-├── components/            # React components
-│   ├── AudioCard.tsx      # Audio show card component
-│   ├── BitcoinRadioStudio.tsx  # Main audio editing studio
-│   └── RadioProjectSidebar.tsx # Project management
-├── hooks/                 # Custom React hooks
-├── services/             # API and external services
-├── types/                # TypeScript type definitions
-└── utils/                # Utility functions
-```
+`vexvoid.com/stage` and `ninjapunkgirls.com/stage` currently send
+`frame-ancestors 'self' https://www.bchatx.com https://bchatx.com`. To show them inside bRadio add
+`https://bitcoin-radio.vercel.app` (and the eventual bRadio domain) to that list in each repo's
+`next.config` headers. Until then the stage slot shows the brand's colour field and a link.
 
-## Audio Technologies
+## Catalogue
 
-### Recording & Editing
-- **Web Audio API** for real-time audio processing
-- **WaveSurfer.js** for waveform visualization
-- **Howler.js** for cross-browser audio playback
-- **FFmpeg.wasm** for client-side audio processing
+`lib/tracks.ts` is the manifest (title, brand, duration, authored BPM where the brand publishes it, URL,
+host, source). Hosts: `www.tokenblaster.lol/music` (loudness-normalised 96k AAC set),
+`api.b0ase.com/npg-assets` (NPG-X CDN), `b0ase.com/music`, `www.ninjapunkgirls.com/music`, and
+`public/music/` here for the eight tracks with no live URL (`public/music/CREDITS.md`).
 
-### Broadcasting
-- **Icecast** integration for live streaming
-- **HLS** support for adaptive streaming
-- **WebRTC** for real-time communication
-- **AzuraCast** compatibility for radio automation
+## Licence
 
-### Open Source Tools Referenced
-- **AzuraCast** - Self-hosted web radio management
-- **LibreTime** - Radio broadcast automation
-- **Castopod** - Open-source podcasting platform
-- **Ultraschall** - Podcast production suite
-
-## Development
-
-The radio interface features three main modes:
-
-1. **Studio Mode** - Full audio editing and production suite
-2. **Listen Mode** - SoundCloud-style audio discovery
-3. **Split Mode** - Both studio and listen interfaces side-by-side
-
-### Key Components
-
-- `BitcoinRadioStudio` - Main audio editing interface
-- `AudioCard` - Individual show/podcast display
-- `RadioProjectSidebar` - Project management and organization
-
-## Bitcoin Features
-
-### Tokenization
-Radio shows and podcasts can be tokenized as unique NFTs on the Bitcoin SV blockchain, providing:
-- Proof of authenticity and ownership
-- Monetization through direct sales
-- Royalty distribution to creators
-- Decentralized content verification
-
-### Micropayments
-Integrate Bitcoin micropayments for:
-- Premium show access
-- Tip creators directly
-- Pay-per-listen models
-- Subscription services
-
-## Learn More
-
-To learn more about the underlying technologies:
-
-- [Bitcoin SV Documentation](https://docs.bsvblockchain.org/)
-- [AzuraCast Documentation](https://www.azuracast.com/docs/)
-- [Web Audio API Guide](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
-- [Next.js Documentation](https://nextjs.org/docs)
-
-## Contributing
-
-Bitcoin Radio is part of the Bitcoin OS ecosystem. Contributions are welcome! Please check out the [Bitcoin OS GitHub repository](https://github.com/bitcoin-os) for contribution guidelines.
-
-## License
-
-This project is licensed under the Open BSV License - see the LICENSE file for details.
+See `LICENSING.md`.

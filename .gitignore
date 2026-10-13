@@ -40,3 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 sora-automation/
+
+# screenshots and local notes
+Screenshot*.png
+Screen Shot*.png
+.private/

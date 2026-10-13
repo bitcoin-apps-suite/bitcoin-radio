@@ -12,24 +12,16 @@
     "kill:all": "for port in {3000..3010}; do lsof -ti:$port | xargs kill -9 2>/dev/null || true; done"
   },
   "dependencies": {
-    "@ffmpeg/ffmpeg": "^0.12.15",
-    "@ffmpeg/util": "^0.12.2",
-    "@handcash/handcash-connect": "^0.8.11",
-    "axios": "^1.12.2",
-    "date-fns": "^4.1.0",
+    "@bsv/sdk": "^2.8.11",
     "framer-motion": "^12.23.22",
+    "livekit-client": "^2.22.4",
+    "livekit-server-sdk": "^2.19.1",
     "lucide-react": "^0.544.0",
     "next": "16.1.6",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "react-player": "^3.3.3",
-    "recharts": "^3.2.1",
-    "wavesurfer.js": "^7.7.2",
-    "howler": "^2.2.4",
-    "web-audio-api": "^0.2.2"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

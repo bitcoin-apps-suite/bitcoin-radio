@@ -2,177 +2,176 @@
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
   --background: #000000;
   --foreground: #ffffff;
-  /* Bitcoin Radio duo-tone brown theme */
-  --brown-primary: #8B4513;        /* SaddleBrown */
-  --brown-secondary: #A0522D;      /* Sienna */
-  --brown-dark: #654321;           /* DarkBrown */
-  --brown-accent: #D2691E;         /* Chocolate */
-  --brown-light: #CD853F;          /* Peru */
-  --brown-glow: rgba(139, 69, 19, 0.4);
-  
-  /* Legacy orange variables for backward compatibility - now browns */
-  --orange-primary: #8B4513;
-  --orange-secondary: #A0522D;
-  --orange-glow: rgba(139, 69, 19, 0.4);
+  /* The active station repaints these (see components/radio/Radio.tsx). */
+  --station: #f7931a;
+  --station-ink: #000000;
+  --station-soft: rgba(247, 147, 26, 0.18);
+  --font-station: var(--font-geist), system-ui, sans-serif;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
 html {
-  scroll-behavior: smooth;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: linear-gradient(to bottom, #0a0a0a, #000000, #0a0a0a);
+  background: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  min-height: 100vh;
-  font-feature-settings: "rlig" 1, "calt" 1;
+  font-family: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Main app container responsive padding */
-.main-app-container {
-  padding-top: 72px; /* Desktop: POC banner (40px) + TopMenuBar (32px) */
-}
-
-@media (max-width: 768px) {
-  .main-app-container {
-    padding-top: 104px; /* Mobile: POC banner (72px) + TopMenuBar (32px) */
-  }
-}
-
-@media (max-width: 480px) {
-  .main-app-container {
-    padding-top: 100px; /* Small mobile: POC banner (68px) + TopMenuBar (32px) */
-  }
+  font-feature-settings: "rlig" 1, "calt" 1;
 }
 
 ::selection {
-  background: var(--brown-primary);
-  color: #fff;
+  background: var(--station);
+  color: var(--station-ink);
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
+  background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, var(--brown-primary), var(--brown-secondary));
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--brown-primary);
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-@layer components {
-  .glass {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+/* Station wordmarks use the brand's own face. */
+.font-station {
+  font-family: var(--font-station);
+}
+
+/* Native range input, painted with the station colour. */
+.bradio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.bradio-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--station) 0 var(--fill, 50%), rgba(255, 255, 255, 0.15) var(--fill, 50%));
+}
+.bradio-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.bradio-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--station);
+}
+.bradio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--station);
+}
+.bradio-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--station);
+}
+.bradio-range:focus-visible {
+  outline: 2px solid var(--station);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ON AIR pulse and the meter fallback; both stop under reduced motion. */
+@keyframes bradio-pulse {
+  0%,
+  100% {
+    opacity: 1;
   }
-  
-  .glass-hover:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
+  50% {
+    opacity: 0.35;
   }
-  
-  .btn-primary {
-    padding: 0.75rem 1.5rem;
-    background: linear-gradient(to right, var(--brown-primary), var(--brown-secondary));
-    border-radius: 0.75rem;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 10px 25px -5px var(--brown-glow);
+}
+.bradio-pulse {
+  animation: bradio-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes bradio-bar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
   }
-  
-  .btn-primary:hover {
-    background: linear-gradient(to right, var(--brown-secondary), var(--brown-accent));
-    transform: scale(1.05);
-    box-shadow: 0 20px 25px -5px rgba(139, 69, 19, 0.5);
+  50% {
+    transform: scaleY(1);
   }
-  
-  .btn-secondary {
-    padding: 0.75rem 1.5rem;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(8px);
-    border-radius: 0.75rem;
-    font-weight: 500;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
+}
+.bradio-fakebar {
+  transform-origin: bottom;
+  animation: bradio-bar 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bradio-pulse,
+  .bradio-fakebar {
+    animation: none !important;
   }
-  
-  .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.2);
+  .bradio-fakebar {
+    transform: scaleY(0.5);
   }
-  
-  .card-hover {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  
-  .card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  }
-  
-  .text-gradient {
-    background: linear-gradient(to right, var(--brown-secondary), var(--brown-primary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  .glow-brown {
-    box-shadow: 0 0 30px var(--brown-glow);
-  }
-  
-  /* Legacy orange class - now brown */
-  .glow-orange {
-    box-shadow: 0 0 30px var(--brown-glow);
-  }
-  
-  .skeleton {
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    background: linear-gradient(to right, #1f2937, #374151, #1f2937);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-@layer utilities {
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .mask-gradient {
-    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-  }
-  
-  .text-balance {
-    text-wrap: balance;
+/* The Bitcoin OS chrome is fixed: 22px menu bar + 32px taskbar on top, the dock at the bottom. */
+.bradio-standalone {
+  padding-top: 54px;
+  padding-bottom: calc(96px + var(--safe-bottom));
+}
+.bradio-framed {
+  padding-top: 0;
+  padding-bottom: calc(12px + var(--safe-bottom));
+}
+@media (max-width: 767px) {
+  .bradio-standalone {
+    padding-bottom: calc(72px + var(--safe-bottom));
   }
 }
