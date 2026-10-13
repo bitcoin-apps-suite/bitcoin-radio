@@ -256,3 +256,22 @@
     flex-shrink: 0;
   }
 }
+/* Phone widths: the dock scrolls instead of spilling past the viewport (bRadio). */
+@media (max-width: 640px) {
+  .bitcoin-dock {
+    left: 8px;
+    right: 8px;
+    transform: none;
+    max-width: calc(100vw - 16px);
+  }
+  .dock-apps {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dock-apps::-webkit-scrollbar {
+    display: none;
+  }
+  .dock-status {
+    display: none;
+  }
+}

@@ -24,7 +24,7 @@ export default function OSTaskbar({ currentPage }: TaskbarProps) {
 
         <div className="border-l border-gray-600 h-4 mx-2" />
 
-        <div className="flex space-x-1">
+        <div className="flex space-x-1 overflow-x-auto no-scrollbar">
           {pages.map((page) => {
             const Icon = page.icon
             const isActive = currentPage === page.id
@@ -45,7 +45,7 @@ export default function OSTaskbar({ currentPage }: TaskbarProps) {
         </div>
       </div>
 
-      <div className="text-xs text-gray-400">Bitcoin Radio OS</div>
+      <div className="hidden sm:block text-xs text-gray-400 whitespace-nowrap">Bitcoin Radio OS</div>
     </div>
   )
 }
