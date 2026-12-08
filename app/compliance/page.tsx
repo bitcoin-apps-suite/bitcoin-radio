@@ -9,6 +9,7 @@ import Dock from '@/components/Dock'
 import TopMenuBar from '@/components/TopMenuBar'
 import ProofOfConceptBar from '@/components/ProofOfConceptBar'
 import './compliance.css'
+import { Amendments, AmendmentMark } from '@/components/Amendments';
 
 export default function CompliancePage() {
   return (
@@ -22,13 +23,14 @@ export default function CompliancePage() {
         
         <ResponsiveLayout>
           <div className="compliance-container">
+            <Amendments items={["Bitcoin Radio isn't regulated by any EU or UK regulator and isn't a securities platform."]} />
             {/* Hero Section */}
             <section className="compliance-hero">
               <h1><span style={{color: '#ffffff'}}>Platform</span> <span style={{color: '#f97316'}}>Compliance</span> <span style={{color: '#ffffff'}}>& Trust</span></h1>
               <p className="compliance-tagline">
                 Built on transparency, security, and regulatory compliance
               </p>
-              <div className="compliance-badge">Fully Compliant</div>
+              <div className="compliance-badge"><del>Fully Compliant</del> <AmendmentMark n={1} /></div>
             </section>
 
             {/* Compliance Framework Section */}
@@ -44,8 +46,8 @@ export default function CompliancePage() {
                 <div className="framework-item">
                   <FileText className="framework-icon" />
                   <h3>Financial Regulations</h3>
-                  <p>KYC/AML compliance for creators earning above regulatory thresholds</p>
-                  <div className="compliance-status verified">✓ Verified</div>
+                  <p><del>KYC/AML compliance for creators earning above regulatory thresholds</del> <AmendmentMark n={1} /></p>
+                  <div className="compliance-status verified"><del>✓ Verified</del></div>
                 </div>
                 <div className="framework-item">
                   <Scale className="framework-icon" />
@@ -134,7 +136,7 @@ export default function CompliancePage() {
                     <li><strong>Performance Based:</strong> Tokens allocated based on verified contribution value</li>
                     <li><strong>Creator Focus:</strong> Primary allocation for content creators and platform builders</li>
                     <li><strong>Transparent Distribution:</strong> All allocations recorded on blockchain</li>
-                    <li><strong>Regulatory Compliance:</strong> Full compliance with applicable token regulations</li>
+                    <li><del><strong>Regulatory Compliance:</strong> Full compliance with applicable token regulations</del> <AmendmentMark n={1} /></li>
                     <li><strong>Anti-Speculation:</strong> Designed for utility, not speculation</li>
                   </ul>
                 </div>
