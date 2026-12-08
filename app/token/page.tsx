@@ -9,6 +9,7 @@ import Dock from '@/components/Dock'
 import TopMenuBar from '@/components/TopMenuBar'
 import ProofOfConceptBar from '@/components/ProofOfConceptBar'
 import './token.css'
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 export default function TokenPage() {
   return (
@@ -22,6 +23,7 @@ export default function TokenPage() {
         
         <ResponsiveLayout>
           <div className="token-container">
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer]} />
         {/* Hero Section */}
         <section className="token-hero">
           <h1><span style={{color: '#ffffff'}}>The</span> <span style={{color: '#8B4513'}}>Bitcoin</span> Radio <span style={{color: '#ffffff'}}>Token</span></h1>
@@ -37,8 +39,8 @@ export default function TokenPage() {
           <div className="philosophy-content">
             <p>
               Bitcoin Radio is an <strong>open-source creator economy platform</strong> built on Bitcoin SV. 
-              Our mission is to give radio creators true ownership of their content through NFTs, 
-              revenue sharing, and platform equity participation.
+              Our mission is to give radio creators true ownership of their content through NFTs<del>, 
+              revenue sharing, and platform equity participation</del> <AmendmentMark n={1} />.
             </p>
             <p>
               The $BRADIO token represents our commitment to creating a sustainable economic model that 
@@ -76,16 +78,16 @@ export default function TokenPage() {
                 developers who build features, fix bugs, and improve the platform
               </li>
               <li>
-                <strong>Revenue Sharing:</strong> Token holders receive dividends from platform revenues 
-                including NFT sales, subscription fees, and exchange commissions
+                <del><strong>Revenue Sharing:</strong> Token holders receive dividends from platform revenues 
+                including NFT sales, subscription fees, and exchange commissions</del> <AmendmentMark n={1} />
               </li>
               <li>
-                <strong>Platform Equity:</strong> Major contributors may receive equity participation 
-                in addition to token rewards
+                <del><strong>Platform Equity:</strong> Major contributors may receive equity participation 
+                in addition to token rewards</del> <AmendmentMark n={1} /> <AmendmentMark n={2} />
               </li>
               <li>
-                <strong>Governance Rights:</strong> $BRADIO holders vote on platform features, 
-                revenue distribution, and strategic decisions
+                <strong>Governance Rights:</strong> $BRADIO holders vote on platform features<del>, 
+                revenue distribution,</del> <AmendmentMark n={1} /> and strategic decisions
               </li>
             </ul>
           </div>
@@ -102,8 +104,8 @@ export default function TokenPage() {
                 not investment instruments
               </li>
               <li>
-                <strong>Revenue Sharing:</strong> Dividends distributed based on platform performance 
-                and community governance decisions
+                <del><strong>Revenue Sharing:</strong> Dividends distributed based on platform performance 
+                and community governance decisions</del> <AmendmentMark n={1} />
               </li>
               <li>
                 <strong>Blockchain Native:</strong> All tokens issued and tracked on Bitcoin SV 
@@ -127,7 +129,7 @@ export default function TokenPage() {
               <div className="revenue-streams">
                 <div className="stream">
                   <h4>Audio NFTs</h4>
-                  <p>Tokenize audio shows, sell ownership shares</p>
+                  <p>Tokenize audio shows<del>, sell ownership shares</del> <AmendmentMark n={2} /></p>
                   <p className="price">95% to creator</p>
                 </div>
                 <div className="stream featured">
@@ -150,8 +152,8 @@ export default function TokenPage() {
                   <p className="price">2.5% fee</p>
                 </div>
                 <div className="stream featured">
-                  <h4>Creator Shares</h4>
-                  <p>Investment in creator revenue streams</p>
+                  <h4><del>Creator Shares</del></h4>
+                  <p><del>Investment in creator revenue streams</del> <AmendmentMark n={2} /></p>
                   <p className="price">1.5% fee</p>
                 </div>
                 <div className="stream">
@@ -174,7 +176,7 @@ export default function TokenPage() {
                   <span className="arrow">→</span>
                 </div>
                 <div className="flow-item">
-                  <span>Dividends to Token Holders</span>
+                  <span><del>Dividends to Token Holders</del> <AmendmentMark n={1} /></span>
                   <span className="arrow">→</span>
                 </div>
                 <div className="flow-item">
@@ -182,8 +184,8 @@ export default function TokenPage() {
                 </div>
               </div>
               <p style={{textAlign: 'center', marginTop: '20px', fontSize: '14px', color: 'rgba(255, 255, 255, 0.6)'}}>
-                The Bitcoin Radio platform enables creators to tokenize their content, build audiences, and 
-                share in platform success through a transparent, blockchain-based economy.
+                <del>The Bitcoin Radio platform enables creators to tokenize their content, build audiences, and 
+                share in platform success through a transparent, blockchain-based economy.</del> <AmendmentMark n={1} />
               </p>
             </div>
           </div>
@@ -260,14 +262,14 @@ export default function TokenPage() {
           <h2>Economic Model & Governance</h2>
           <div className="legal-content">
             <p>
-              <strong>Revenue Sharing:</strong> $BRADIO token holders participate in platform success 
+              <del><strong>Revenue Sharing:</strong> $BRADIO token holders participate in platform success 
               through dividend distributions from NFT sales, subscription revenues, and marketplace fees. 
-              Distribution amounts determined by governance vote and platform performance.
+              Distribution amounts determined by governance vote and platform performance.</del> <AmendmentMark n={1} />
             </p>
             <p>
               <strong>Creator Economy:</strong> Our model prioritizes creator ownership and fair 
-              compensation. Creators retain 90-95% of revenues while building equity through token 
-              rewards and potential platform ownership participation.
+              compensation. Creators retain 90-95% of revenues<del> while building equity through token 
+              rewards and potential platform ownership participation</del> <AmendmentMark n={1} />.
             </p>
             <p>
               <strong>Developer Incentives:</strong> Substantial token rewards allocated to reward 

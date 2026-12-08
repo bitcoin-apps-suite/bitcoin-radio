@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { ChevronRight, Github, ExternalLink, Clock, DollarSign, Code } from 'lucide-react';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 interface GitHubIssue {
   number: number;
@@ -269,13 +270,14 @@ export default function ContractsPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
       <div className="container mx-auto px-6 py-12">
+        <Amendments items={[AMENDMENT_TEXT.noOffer]} />
         {/* Hero Section */}
         <div className="text-center mb-12">
           <h1 className="text-6xl font-bold mb-4 bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
             Developer Contracts
           </h1>
           <p className="text-xl text-gray-300 mb-6">
-            Build features, earn $BVIDEO tokens & platform equity
+            Build features, earn $BVIDEO tokens<del> &amp; platform equity</del> <AmendmentMark n={1} />
           </p>
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500/20 border border-orange-500/50 rounded-full text-orange-300 text-sm font-semibold">
             <Code className="w-4 h-4" />
@@ -330,8 +332,8 @@ export default function ContractsPage() {
                   Substantial token allocation
                 </div>
                 <div>
-                  <strong className="text-orange-300">Plus Equity:</strong><br />
-                  Platform ownership shares
+                  <del><strong className="text-orange-300">Plus Equity:</strong><br />
+                  Platform ownership shares</del> <AmendmentMark n={1} />
                 </div>
               </div>
             </div>

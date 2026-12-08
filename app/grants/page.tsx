@@ -9,6 +9,7 @@ import Dock from '@/components/Dock'
 import TopMenuBar from '@/components/TopMenuBar'
 import ProofOfConceptBar from '@/components/ProofOfConceptBar'
 import OSTaskbar from '@/components/OSTaskbar'
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 export default function GrantsPage() {
   const [activeTab, setActiveTab] = useState('available')
@@ -118,6 +119,7 @@ export default function GrantsPage() {
         
         <ResponsiveLayout>
           <div className="container mx-auto px-6 py-12">
+        <Amendments items={[AMENDMENT_TEXT.noOffer]} />
         {/* Hero Section */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-radio-brown-500 to-radio-brown-600 rounded-full mb-6">
@@ -128,7 +130,7 @@ export default function GrantsPage() {
           </h1>
           <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
             Large-scale development grants for building core radio platform features. 
-            Earn significant $BRADIO tokens plus platform equity.
+            Earn significant $BRADIO tokens<del> plus platform equity</del> <AmendmentMark n={1} />.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <div className="bg-gray-800/50 backdrop-blur border border-gray-700 rounded-lg px-6 py-4">
@@ -136,8 +138,8 @@ export default function GrantsPage() {
               <div className="text-gray-400 text-sm">Token Rewards</div>
             </div>
             <div className="bg-gray-800/50 backdrop-blur border border-gray-700 rounded-lg px-6 py-4">
-              <div className="text-2xl font-bold text-radio-brown-400">Up to 5%</div>
-              <div className="text-gray-400 text-sm">Platform Equity</div>
+              <div className="text-2xl font-bold text-radio-brown-400"><del>Up to 5%</del></div>
+              <div className="text-gray-400 text-sm"><del>Platform Equity</del> <AmendmentMark n={1} /></div>
             </div>
             <div className="bg-gray-800/50 backdrop-blur border border-gray-700 rounded-lg px-6 py-4">
               <div className="text-2xl font-bold text-blue-400">6-12 Months</div>
@@ -161,8 +163,8 @@ export default function GrantsPage() {
               <div className="w-12 h-12 bg-radio-brown-500/20 rounded-lg flex items-center justify-center mx-auto mb-4">
                 <TrendingUp className="w-6 h-6 text-radio-brown-400" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">Platform Equity</h3>
-              <p className="text-gray-400 text-sm">1.5% - 5% ownership in the platform</p>
+              <h3 className="text-lg font-semibold mb-2"><del>Platform Equity</del> <AmendmentMark n={1} /></h3>
+              <p className="text-gray-400 text-sm"><del>1.5% - 5% ownership in the platform</del></p>
             </div>
             <div className="bg-gray-800/50 backdrop-blur border border-gray-700 rounded-lg p-6 text-center">
               <div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center mx-auto mb-4">
@@ -234,8 +236,8 @@ export default function GrantsPage() {
                   <div className="font-bold text-green-400">{grant.reward}</div>
                 </div>
                 <div>
-                  <div className="text-sm text-gray-400">Equity</div>
-                  <div className="font-bold text-purple-400">{grant.equity}</div>
+                  <div className="text-sm text-gray-400"><del>Equity</del> <AmendmentMark n={1} /></div>
+                  <div className="font-bold text-purple-400"><del>{grant.equity}</del></div>
                 </div>
                 <div>
                   <div className="text-sm text-gray-400">Timeline</div>
