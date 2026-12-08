@@ -23,7 +23,13 @@ export default function TokenPage() {
         
         <ResponsiveLayout>
           <div className="token-container">
-        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer]} />
+        <Amendments
+          items={[
+            AMENDMENT_TEXT.noDividends,
+            AMENDMENT_TEXT.noOffer,
+            '"Regulatory compliant" has been removed from the token protocol list in the tokenize dialog.',
+          ]}
+        />
         {/* Hero Section */}
         <section className="token-hero">
           <h1><span style={{color: '#ffffff'}}>The</span> <span style={{color: '#8B4513'}}>Bitcoin</span> Radio <span style={{color: '#ffffff'}}>Token</span></h1>
